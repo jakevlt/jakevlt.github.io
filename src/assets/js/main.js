@@ -245,30 +245,24 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      var donnees = new FormData(form);
+      var donnees = Object.fromEntries(new FormData(form));
+      delete donnees._next; // inutile en envoi JavaScript
 
-      // Sans service d'envoi : ouverture de la messagerie du visiteur.
-      if (form.dataset.mode === "mailto") {
-        var corps = donnees.get("message") + "\n\n— " + donnees.get("name") +
-          (donnees.get("entreprise") ? " (" + donnees.get("entreprise") + ")" : "") + "\n" + donnees.get("email");
-        window.location.href = "mailto:" + form.dataset.destinataire +
-          "?subject=" + encodeURIComponent("Message depuis le portfolio") + "&body=" + encodeURIComponent(corps);
-        statut.textContent = "Votre messagerie s'ouvre avec le message prérempli.";
-        return;
-      }
-
-      // Envoi par le service Web3Forms.
       bouton.disabled = true;
+      statut.removeAttribute("data-etat");
       statut.textContent = "Envoi en cours…";
-      donnees.delete("redirect");
-      fetch(form.action, {
+      fetch(form.dataset.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(donnees)),
+        body: JSON.stringify(donnees),
       })
-        .then(function (r) { return r.json().then(function (json) { return { ok: r.ok && json.success, json: json }; }); })
-        .then(function (resultat) {
-          if (!resultat.ok) throw new Error("envoi");
+        .then(function (r) {
+          return r.json().then(function (json) {
+            // FormSubmit renvoie success sous forme de booléen ou de chaîne.
+            if (!r.ok || String(json.success) !== "true") throw new Error(json.message || "envoi");
+          });
+        })
+        .then(function () {
           form.reset();
           statut.textContent = "Merci, votre message a bien été envoyé. Je vous réponds dès que possible.";
           statut.dataset.etat = "succes";

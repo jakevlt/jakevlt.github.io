@@ -24,11 +24,7 @@ Le formulaire de contact recueille votre nom, votre adresse e-mail, le nom de vo
 - **Finalité** : répondre à votre message, et rien d'autre.
 - **Base légale** : votre consentement, donné en cochant la case prévue avant l'envoi.
 - **Conservation** : le site ne stocke aucune donnée. Votre message arrive dans ma messagerie ; je le supprime lorsqu'il n'est plus utile, et au plus tard un an après notre dernier échange.
-{%- if site.formulaire.cle %}
-- **Acheminement** : le message est transmis à ma messagerie par le service [Web3Forms](https://web3forms.com). D'après sa documentation, ce service ne conserve pas les messages, mais ses serveurs sont situés aux États-Unis : vos données peuvent donc transiter hors de l'Union européenne.
-{%- else %}
-- **Acheminement** : l'envoi ouvre votre propre messagerie avec le message prérempli ; rien ne transite par un service tiers.
-{%- endif %}
+- **Acheminement** : le message est transmis à ma messagerie par le service [FormSubmit](https://formsubmit.co). D'après sa documentation, ce service conserve les messages 30 jours. Son hébergement n'étant pas garanti dans l'Union européenne, vos données peuvent transiter hors de l'UE.
 
 Vous pouvez retirer votre consentement et demander l'effacement de votre message à tout moment en m'écrivant.
 
@@ -47,4 +43,4 @@ Le site est hébergé par GitHub Pages. Comme tout hébergeur, GitHub peut enreg
 
 Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et d'effacement des données vous concernant. Pour l'exercer, écrivez-moi à l'adresse ci-dessus. Vous pouvez aussi adresser une réclamation à la [CNIL](https://www.cnil.fr).
 
-*Dernière mise à jour : 23 novembre 2026.*
+*Dernière mise à jour : 2 décembre 2026.*

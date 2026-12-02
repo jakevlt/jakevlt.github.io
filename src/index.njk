@@ -72,9 +72,10 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
         <div class="panel">
           <h3 class="titre-panel">Certifications et langues</h3>
           <ul class="stack stack--sm list-reset">
-            <li><strong>PIX</strong>, compétences numériques (2024)</li>
-            <li><strong>PSE 1</strong>, premiers secours en équipe, Action Secours 47 (2024)</li>
-            <li><strong>Français</strong> langue maternelle, <strong>anglais</strong> courant</li>
+            <li><strong>PIX</strong> : 3 certifications (2021, 2023, 2025), 527 pix</li>
+            <li><strong>PSE 1</strong> : prévention et secours en équipe, Action Secours 47 (2024)</li>
+            <li><strong>Français</strong> : langue natale</li>
+            <li><strong>Anglais</strong> : courant, séjour linguistique à Nouméa et immersion à Ballarat, en Australie (2016)</li>
           </ul>
         </div>
         <div class="panel">
@@ -113,7 +114,7 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
       {%- endfor %}
     </ul>
     {%- endfor %}
-    <p class="form-note">{{ ecole.adresse }}. Informations issues du site officiel de l'école (novembre 2026).</p>
+    <p class="form-note">{{ ecole.adresse }}</p>
   </div>
 </section>
 
@@ -133,12 +134,16 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
     <div class="sous-titre-ligne">
       <h3 class="sous-titre">Tableau de synthèse · bloc 1</h3>
       <div class="btn-group">
-        <a class="btn" href="/documents/tableau-de-synthese-jake-volante.pdf" type="application/pdf">{{ icone("download") | safe }} PDF officiel</a>
-        <a class="btn" href="/tableau-de-synthese/">Blocs 2 et 3</a>
+        <a class="btn" href="/documents/tableau-de-synthese-jake-volante.pdf" type="application/pdf">{{ icone("download") | safe }} Ouvrir le PDF</a>
+        <a class="btn" href="/tableau-de-synthese/">Version accessible et blocs 2 et 3</a>
       </div>
     </div>
-    {%- set bloc = referentiel[0] %}
-    {% include "partials/tableau-synthese.njk" %}
+    <figure class="tableau-officiel">
+      <a href="/documents/tableau-de-synthese-jake-volante.pdf" type="application/pdf">
+        {% image "tableau-de-synthese-officiel.png", "Tableau de synthèse officiel du BTS SIO (session 2026) : les réalisations en lignes et les compétences C1 à C6 du bloc 1 en colonnes. Ouvrir le PDF.", "(min-width: 72rem) 70rem, 100vw", { widths: [800, 1600], recadrage: [0.02, 0.145, 0.96, 0.695] } %}
+      </a>
+      <figcaption>Tableau de synthèse officiel (PDF, session 2026). Cliquez pour l'ouvrir en grand.</figcaption>
+    </figure>
 
     {%- for bloc in referentiel %}
     <h3 class="sous-titre">Bloc {{ bloc.numero }} · {{ bloc.titre }} <span class="sous-titre__note">{{ bloc.epreuve }}</span></h3>
