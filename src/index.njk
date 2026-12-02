@@ -111,7 +111,6 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
         <article class="card card--link{% if f.actuelle %} card--actuelle{% endif %}">
           {%- if f.actuelle %}<p class="card__badge">Ma formation</p>{% endif %}
           <h4 class="card__title"><a class="card__link" href="{{ f.url }}" rel="noopener">{{ f.titre }}</a></h4>
-          <p class="card__text">{{ f.detail }}</p>
         </article>
       </li>
       {%- endfor %}
