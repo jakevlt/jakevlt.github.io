@@ -24,7 +24,7 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
     </div>
 
     <ul class="stats" aria-label="En quelques chiffres">
-      <li class="stat"><span class="stat__value">3 expériences</span><span class="stat__label">2 stages et 1 alternance en entreprise</span></li>
+      <li class="stat"><span class="stat__value">2 stages</span><span class="stat__label">14 semaines en entreprise</span></li>
       <li class="stat"><span class="stat__value">{{ collections.realisations.length }} réalisations</span><span class="stat__label">détaillées avec leurs preuves</span></li>
       <li class="stat"><span class="stat__value">3 blocs</span><span class="stat__label">de compétences du BTS SIO</span></li>
     </ul>
@@ -50,9 +50,6 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
             <p class="timeline__date">2026 – 2027</p>
             <h4 class="timeline__title">BTS SIO, option SLAM · 2<sup>e</sup> année</h4>
             <p class="timeline__place"><a href="#ecole">Campus Ermitage 47</a>, Agen</p>
-            {%- for alt in alternances %}
-            <p>{{ alt.periodeTexte }} : alternance chez {{ alt.entreprise }}.</p>
-            {%- endfor %}
           </li>
           <li class="timeline__item">
             <p class="timeline__date">2024 – 2026</p>
@@ -197,21 +194,11 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
   <div class="container">
     <header class="section__header">
       <div>
-        <p class="eyebrow">Expériences</p>
-        <h2 id="titre-stages">Mes expériences en entreprise</h2>
-        <p>Une première période d'alternance et deux stages de développement : une grande équipe Scrum dans le secteur bancaire, puis un projet mené en autonomie dans une entreprise du Lot-et-Garonne.</p>
+        <p class="eyebrow">Stages</p>
+        <h2 id="titre-stages">Mes stages</h2>
+        <p>Deux stages de développement : une grande équipe Scrum dans le secteur bancaire, puis un projet mené en autonomie dans une entreprise du Lot-et-Garonne.</p>
       </div>
     </header>
-
-    {%- for alt in alternances %}
-    <article class="panel experience-courte">
-      <p class="card__badge">Alternance</p>
-      <div>
-        <h3 class="stage__title">{{ alt.entreprise }}</h3>
-        <p class="card__meta">{{ alt.poste }} · {{ alt.periodeTexte }} · BTS SIO {{ alt.annee }}</p>
-      </div>
-    </article>
-    {%- endfor %}
 
     <div class="grid grid--wide">
       {%- for stage in stages %}

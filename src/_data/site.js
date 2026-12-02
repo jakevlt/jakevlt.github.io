@@ -36,7 +36,7 @@ export default {
     { titre: "Mon école", url: "/#ecole" },
     { titre: "Compétences", url: "/#competences" },
     { titre: "Réalisations", url: "/#realisations" },
-    { titre: "Expériences", url: "/#stages" },
+    { titre: "Stages", url: "/#stages" },
     { titre: "Veille", url: "/#veille" },
     { titre: "Contact", url: "/#contact" },
   ],

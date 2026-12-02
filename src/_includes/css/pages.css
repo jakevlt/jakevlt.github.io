@@ -747,16 +747,3 @@ a.contact-item:hover {
 .contact-layout .contact-item {
   padding: var(--space-4);
 }
-
-/* Expérience courte (alternance sans fiche détaillée) */
-.experience-courte {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-  margin-bottom: var(--space-5);
-}
-
-.experience-courte .card__badge {
-  align-self: center;
-}
