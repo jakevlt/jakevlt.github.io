@@ -747,3 +747,50 @@ a.contact-item:hover {
 .contact-layout .contact-item {
   padding: var(--space-4);
 }
+
+/* Titre de sous-partie accompagné de boutons */
+.sous-titre-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block: var(--space-7) var(--space-4);
+}
+
+.sous-titre-ligne .sous-titre {
+  margin: 0;
+}
+
+/* Veille : cartes compactes sur deux colonnes */
+.veille-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+}
+
+.veille-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.veille-card__title {
+  font-size: var(--text-lg);
+}
+
+.veille-card__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.veille-card__text strong {
+  color: var(--color-text);
+}
+
+.veille-card__source {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}

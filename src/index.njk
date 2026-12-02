@@ -130,6 +130,16 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
 
     {% include "partials/outils.njk" %}
 
+    <div class="sous-titre-ligne">
+      <h3 class="sous-titre">Tableau de synthèse · bloc 1</h3>
+      <div class="btn-group">
+        <a class="btn" href="/documents/tableau-de-synthese-jake-volante.pdf" type="application/pdf">{{ icone("download") | safe }} PDF officiel</a>
+        <a class="btn" href="/tableau-de-synthese/">Blocs 2 et 3</a>
+      </div>
+    </div>
+    {%- set bloc = referentiel[0] %}
+    {% include "partials/tableau-synthese.njk" %}
+
     {%- for bloc in referentiel %}
     <h3 class="sous-titre">Bloc {{ bloc.numero }} · {{ bloc.titre }} <span class="sous-titre__note">{{ bloc.epreuve }}</span></h3>
     <ul class="comp-grid list-reset" role="list">
@@ -171,7 +181,6 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
         <h2 id="titre-realisations">Mes réalisations professionnelles</h2>
         <p>Chaque carte ouvre une fiche détaillée : contexte, besoin, solution, étapes, résultat, compétences et preuves.</p>
       </div>
-      <a class="btn" href="/tableau-de-synthese/">Tableau de synthèse</a>
     </header>
 
     <div class="filters" data-filtres role="group" aria-label="Filtrer les réalisations">
@@ -233,43 +242,18 @@ description: "Portfolio de Jake Volante, étudiant en BTS SIO option SLAM au Cam
         <p class="eyebrow">Veille technologique</p>
         <h2 id="titre-veille">{{ veille.sujet }}</h2>
         <p>{{ veille.problematique }}</p>
+        <p><strong>Ma méthode :</strong> {{ veille.methode }}</p>
       </div>
     </header>
 
-    <div class="grid grid--sm">
-      <div class="panel">
-        <h3 class="titre-panel">Pourquoi ce sujet</h3>
-        <ul class="stack stack--sm">{% for raison in veille.pourquoi %}<li>{{ raison }}</li>{% endfor %}</ul>
-      </div>
-      <div class="panel">
-        <h3 class="titre-panel">Ma méthode</h3>
-        <dl class="meta-list">
-          {%- for etape in veille.methode %}<div><dt>{{ etape.frequence }}</dt><dd>{{ etape.action }}</dd></div>{% endfor %}
-        </dl>
-      </div>
-      <div class="panel">
-        <h3 class="titre-panel">Mes outils</h3>
-        <dl class="meta-list">
-          {%- for outil in veille.outils %}<div><dt>{{ outil.nom }}</dt><dd>{{ outil.usage }}</dd></div>{% endfor %}
-        </dl>
-      </div>
-    </div>
-
-    <h3 class="sous-titre">Synthèses</h3>
-    <ol class="veille-list" reversed>
+    <ol class="veille-grid list-reset" reversed>
       {%- for s in veille.syntheses %}
-      <li class="panel veille-item">
-        <time datetime="{{ s.date }}">{% if s.mois %}{{ s.date | moisLong }}{% else %}{{ s.date | dateLongue }}{% endif %}</time>
-        <article>
-          <p class="card__meta">{{ s.theme }}</p>
-          <h4 class="veille-item__title">{{ s.titre }}</h4>
-          <p>{{ s.resume }}</p>
-          <p class="retenir"><strong>Ce que j'en retiens :</strong> {{ s.retenir }}</p>
-          <div class="sources">
-            <span class="card__meta">Sources :</span>
-            <ul>{% for src in s.sources %}<li><a href="{{ src.url }}" rel="noopener">{{ src.titre }}</a></li>{% endfor %}</ul>
-          </div>
-        </article>
+      <li class="panel veille-card">
+        <p class="card__meta"><time datetime="{{ s.date }}">{{ s.date | dateLongue }}</time> · {{ s.theme }}</p>
+        <h3 class="veille-card__title">{{ s.titre }}</h3>
+        <p class="veille-card__text">{{ s.resume }}</p>
+        <p class="veille-card__text"><strong>À retenir :</strong> {{ s.retenir }}</p>
+        <p class="veille-card__source">Source : {% for src in s.sources %}<a href="{{ src.url }}" rel="noopener">{{ src.titre }}</a>{% endfor %}</p>
       </li>
       {%- endfor %}
     </ol>
