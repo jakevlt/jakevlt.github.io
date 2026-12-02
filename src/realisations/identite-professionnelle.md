@@ -38,7 +38,7 @@ En début de formation, le BTS SIO demande de construire son identité professio
 
 - **Profil LinkedIn** : création puis mise à jour à chaque étape (formation, stages, compétences).
 - **CV** et **signature e-mail professionnelle**.
-- **Diaporama de projet professionnel** (janvier 2025) : objectif de devenir développeur informatique, poursuite d'études envisagée (bachelor puis master), ouverture à l'international, et moyens mis en place : autoformation et veille technologique.
+- **Diaporama de projet professionnel** (janvier 2025) : objectif de devenir développeur informatique, poursuite d'études envisagée (bachelor puis master), ouverture à l'international, et moyens mis en place : autoformation et veille technologique. Depuis, mon projet a évolué vers la **cybersécurité**.
 
 ## Résultat
 
